@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/api/">
+    <Project Path="api/HealthMap.Api/HealthMap.Api.csproj" />
+    <Project Path="api/HealthMap.Tests/HealthMap.Tests.csproj" />
+  </Folder>
+</Solution>
