@@ -4,16 +4,16 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HealthMap.Api.Repositories;
 
-public interface IFacilityRepository
-{
-    Task<List<Facility>> GetAllAsync();
-}
-
 public class FacilityRepository(AppDbContext db) : IFacilityRepository
 {
     public Task<List<Facility>> GetAllAsync() =>
-    db.Facilities
-    .AsNoTracking()
-    .OrderBy(f => f.Name)
-    .ToListAsync();
+        db.Facilities
+          .AsNoTracking()
+          .OrderBy(f => f.Name)
+          .ToListAsync();
+
+    public Task<Facility?> GetByIdAsync(int id) =>
+        db.Facilities
+          .AsNoTracking()
+          .FirstOrDefaultAsync(f => f.Id == id);
 }

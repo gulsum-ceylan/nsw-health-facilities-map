@@ -1,4 +1,5 @@
 using HealthMap.Api.Dtos;
+using HealthMap.Api.Entities;
 using HealthMap.Api.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,4 +15,14 @@ public class FacilitiesController(IFacilityService service) : ControllerBase
       var facilities = await service.GetAllAsync();
       return Ok(facilities);
     }
+    [HttpGet("{id:int}")]
+    public async Task<ActionResult<FacilityDto>>GetById(int id)
+  {
+     var facility = await service.GetByIdAsync(id);
+     
+     if (facility is null)
+       return NotFound();
+     
+     return Ok(facility);
+  }
 }
