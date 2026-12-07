@@ -19,10 +19,10 @@ Dependencies are registered in Program.cs and injected through constructors.
 ## Endpoints
 
 - `GET /api/facilities` - returns all facilities
-
+- `GET /api/facilities/{id}` - returns one facility or 404 if it does not exist
 ## Next steps
 
-- Get one facility by id
+
 - Find facilities near a location
 - React and TypeScript map
 - Unit tests and deployment
