@@ -20,10 +20,9 @@ Dependencies are registered in Program.cs and injected through constructors.
 
 - `GET /api/facilities` - returns all facilities
 - `GET /api/facilities/{id}` - returns one facility or 404 if it does not exist
+ - `GET /api/Facilities/nearby?lat=-33.83&lng=150.99&radiusKm=10  ` - return facilities within 10 km of a location, nearest first
+
 ## Next steps
-
-
-- Find facilities near a location
 - React and TypeScript map
 - Unit tests and deployment
 
